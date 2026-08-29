@@ -36,14 +36,14 @@
         code: [
           '<span style="color:#c586c0">void</span> PreOrder(BiTree T){',
           '  <span style="color:#c586c0">if</span>(T != NULL){',
-          '    <span style="color:#dcdcaa">visit</span>(T);            <span style="color:#6a9955">// pre: visit root first</span>',
-          '    PreOrder(T-&gt;lchild);   <span style="color:#6a9955">// recurse left</span>',
-          '    <span style="color:#6a9955">//visit(T);        ← inorder position</span>',
-          '    PreOrder(T-&gt;rchild);   <span style="color:#6a9955">// recurse right</span>',
-          '    <span style="color:#6a9955">//visit(T);        ← postorder position</span>',
+          T('    <span style="color:#dcdcaa">visit</span>(T);            <span style="color:#6a9955">// 先序：先访问根</span>', '    <span style="color:#dcdcaa">visit</span>(T);            <span style="color:#6a9955">// pre: visit root first</span>'),
+          T('    PreOrder(T-&gt;lchild);   <span style="color:#6a9955">// 递归左子树</span>', '    PreOrder(T-&gt;lchild);   <span style="color:#6a9955">// recurse left</span>'),
+          T('    <span style="color:#6a9955">//visit(T);        ← 中序位置</span>', '    <span style="color:#6a9955">//visit(T);        ← inorder position</span>'),
+          T('    PreOrder(T-&gt;rchild);   <span style="color:#6a9955">// 递归右子树</span>', '    PreOrder(T-&gt;rchild);   <span style="color:#6a9955">// recurse right</span>'),
+          T('    <span style="color:#6a9955">//visit(T);        ← 后序位置</span>', '    <span style="color:#6a9955">//visit(T);        ← postorder position</span>'),
           '  }',
           '}',
-          '<span style="color:#6a9955">// level order: with a queue</span>',
+          T('<span style="color:#6a9955">// 层次遍历：借助队列</span>', '<span style="color:#6a9955">// level order: with a queue</span>'),
           '<span style="color:#c586c0">void</span> LevelOrder(BiTree T){',
           '  EnQueue(Q, T);',
           '  <span style="color:#c586c0">while</span>(!IsEmpty(Q)){',
@@ -152,10 +152,10 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), preIn, inIn],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// pre[preL..preR] with in[inL..inR]</span>',
-          'root = <span style="color:#c586c0">new</span> BiTNode(pre[preL]);   <span style="color:#6a9955">// first preorder item is the root</span>',
-          'k = <span style="color:#dcdcaa">find</span>(in, inL, inR, pre[preL]);  <span style="color:#6a9955">// locate root in inorder</span>',
-          'numLeft = k - inL;                 <span style="color:#6a9955">// left-subtree size</span>',
+          T('<span style="color:#6a9955">// pre[preL..preR] 与 in[inL..inR]</span>', '<span style="color:#6a9955">// pre[preL..preR] with in[inL..inR]</span>'),
+          T('root = <span style="color:#c586c0">new</span> BiTNode(pre[preL]);   <span style="color:#6a9955">// 前序第一个是根</span>', 'root = <span style="color:#c586c0">new</span> BiTNode(pre[preL]);   <span style="color:#6a9955">// first preorder item is the root</span>'),
+          T('k = <span style="color:#dcdcaa">find</span>(in, inL, inR, pre[preL]);  <span style="color:#6a9955">// 在中序里找根</span>', 'k = <span style="color:#dcdcaa">find</span>(in, inL, inR, pre[preL]);  <span style="color:#6a9955">// locate root in inorder</span>'),
+          T('numLeft = k - inL;                 <span style="color:#6a9955">// 左子树结点数</span>', 'numLeft = k - inL;                 <span style="color:#6a9955">// left-subtree size</span>'),
           'root-&gt;lchild = Create(pre, preL+1, preL+numLeft, in, inL, k-1);',
           'root-&gt;rchild = Create(pre, preL+numLeft+1, preR, in, k+1, inR);'
         ],
@@ -240,13 +240,13 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), wIn],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// build the Huffman tree (forest -> tree)</span>',
+          T('<span style="color:#6a9955">// 构造哈夫曼树（森林 → 树）</span>', '<span style="color:#6a9955">// build the Huffman tree (forest -> tree)</span>'),
           '<span style="color:#c586c0">while</span>(forest has ≥ 2 trees){',
-          '  ① take the two smallest-weight trees T1, T2;',
-          '  ② new node: weight = T1+T2, children = T1, T2 (smaller on the left);',
-          '  ③ put the new tree back into the forest;',
+          T('  ① 取出权值最小的两棵树 T1、T2；', '  ① take the two smallest-weight trees T1, T2;'),
+          T('  ② 新建结点，权 = T1+T2，左右孩子 = T1、T2（小在左）；', '  ② new node: weight = T1+T2, children = T1, T2 (smaller on the left);'),
+          T('  ③ 把新树放回森林；', '  ③ put the new tree back into the forest;'),
           '}',
-          '<span style="color:#6a9955">// WPL = Σ weight×path length; left edge = 0, right edge = 1 gives codes</span>'
+          T('<span style="color:#6a9955">// WPL = Σ 权值×路径长度 ；左分支=0，右分支=1 得编码</span>', '<span style="color:#6a9955">// WPL = Σ weight×path length; left edge = 0, right edge = 1 gives codes</span>')
         ],
         gen(d) {
           const st = [];
@@ -328,16 +328,16 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), btn(T('下一步是并查集在 Kruskal 里的角色：判断两个点是否已连通', 'Next: union-find’s role in Kruskal — testing whether two vertices are already connected'), () => { })],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// parent representation: parent[i] = parent index; root is negative (−set size)</span>',
+          T('<span style="color:#6a9955">// 双亲表示法：parent[i] = 双亲下标，根的 parent 为负（-集合大小）</span>', '<span style="color:#6a9955">// parent representation: parent[i] = parent index; root is negative (−set size)</span>'),
           '<span style="color:#c586c0">void</span> Union(<span style="color:#c586c0">int</span> S[], <span style="color:#c586c0">int</span> Root1, <span style="color:#c586c0">int</span> Root2){',
           '  <span style="color:#c586c0">if</span>(Root1==Root2) <span style="color:#c586c0">return</span>;',
-          '  <span style="color:#c586c0">if</span>(S[Root2] &gt; S[Root1]) { <span style="color:#6a9955">// negative compare: smaller |S| = smaller tree</span>',
-          '    S[Root1] += S[Root2]; S[Root2] = Root1;  <span style="color:#6a9955">// small into large</span>',
+          T('  <span style="color:#c586c0">if</span>(S[Root2] &gt; S[Root1]) { <span style="color:#6a9955">// 负数比较：|S[Root2]|更小=小树</span>', '  <span style="color:#c586c0">if</span>(S[Root2] &gt; S[Root1]) { <span style="color:#6a9955">// negative compare: smaller |S| = smaller tree</span>'),
+          T('    S[Root1] += S[Root2]; S[Root2] = Root1;  <span style="color:#6a9955">// 小并入大</span>', '    S[Root1] += S[Root2]; S[Root2] = Root1;  <span style="color:#6a9955">// small into large</span>'),
           '  } <span style="color:#c586c0">else</span> { S[Root2] += S[Root1]; S[Root1] = Root2; }',
           '}',
           '<span style="color:#c586c0">int</span> Find(<span style="color:#c586c0">int</span> S[], <span style="color:#c586c0">int</span> x){',
-          '  <span style="color:#c586c0">while</span>(S[x] &gt;= 0) x = S[x];  <span style="color:#6a9955">// walk to the root</span>',
-          '  <span style="color:#c586c0">return</span> x;  <span style="color:#6a9955">// root: parent negative</span>',
+          T('  <span style="color:#c586c0">while</span>(S[x] &gt;= 0) x = S[x];  <span style="color:#6a9955">// 循环找根</span>', '  <span style="color:#c586c0">while</span>(S[x] &gt;= 0) x = S[x];  <span style="color:#6a9955">// walk to the root</span>'),
+          T('  <span style="color:#c586c0">return</span> x;  <span style="color:#6a9955">// 根：parent为负</span>', '  <span style="color:#c586c0">return</span> x;  <span style="color:#6a9955">// root: parent negative</span>'),
           '}'
         ],
         gen(d) {

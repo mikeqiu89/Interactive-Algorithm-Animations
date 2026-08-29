@@ -176,14 +176,14 @@
           '<span style="color:#c586c0">bool</span> BracketCheck(<span style="color:#c586c0">char</span> str[], <span style="color:#c586c0">int</span> len){',
           '  InitStack(S);',
           '  <span style="color:#c586c0">for</span>(i=0; i&lt;len; i++){',
-          '    <span style="color:#c586c0">if</span>(str[i]==<span style="color:#ce9178">\'(\'</span>||<span style="color:#ce9178">\'[\'</span>||<span style="color:#ce9178">\'{\'</span>)  <span style="color:#dcdcaa">Push</span>(S,str[i]); <span style="color:#6a9955">// opener -> push</span>',
+          T('    <span style="color:#c586c0">if</span>(str[i]==<span style="color:#ce9178">\'(\'</span>||<span style="color:#ce9178">\'[\'</span>||<span style="color:#ce9178">\'{\'</span>)  <span style="color:#dcdcaa">Push</span>(S,str[i]); <span style="color:#6a9955">// 左括号入栈</span>', '    <span style="color:#c586c0">if</span>(str[i]==<span style="color:#ce9178">\'(\'</span>||<span style="color:#ce9178">\'[\'</span>||<span style="color:#ce9178">\'{\'</span>)  <span style="color:#dcdcaa">Push</span>(S,str[i]); <span style="color:#6a9955">// opener -> push</span>'),
           '    <span style="color:#c586c0">else</span> {',
-          '      <span style="color:#c586c0">if</span>(IsEmpty(S)) <span style="color:#c586c0">return</span> <span style="color:#569cd6">false</span>;  <span style="color:#6a9955">// lone closer</span>',
+          T('      <span style="color:#c586c0">if</span>(IsEmpty(S)) <span style="color:#c586c0">return</span> <span style="color:#569cd6">false</span>;  <span style="color:#6a9955">// 右括号单独出现</span>', '      <span style="color:#c586c0">if</span>(IsEmpty(S)) <span style="color:#c586c0">return</span> <span style="color:#569cd6">false</span>;  <span style="color:#6a9955">// lone closer</span>'),
           '      <span style="color:#dcdcaa">Pop</span>(S, topElem);',
           '      <span style="color:#c586c0">if</span>(not a pair) <span style="color:#c586c0">return</span> <span style="color:#569cd6">false</span>;',
           '    }',
           '  }',
-          '  <span style="color:#c586c0">return</span> IsEmpty(S);  <span style="color:#6a9955">// must be empty at the end</span>',
+          T('  <span style="color:#c586c0">return</span> IsEmpty(S);  <span style="color:#6a9955">// 最后必须全弹完</span>', '  <span style="color:#c586c0">return</span> IsEmpty(S);  <span style="color:#6a9955">// must be empty at the end</span>'),
           '}'
         ],
         gen(d) {
@@ -270,13 +270,13 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), input],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// manual rules (Wangdao): “(” pushes directly;</span>',
-          '<span style="color:#6a9955">// operand -> append to output;</span>',
-          '<span style="color:#6a9955">// other operator: pop tops with precedence >= its own, then push;</span>',
-          '<span style="color:#6a9955">// “)”: pop until “(” (also pop the “(”);</span>',
-          '<span style="color:#6a9955">// end: pop whatever remains.</span>',
+          T('<span style="color:#6a9955">// 手算口诀（王道）：左括号直接入栈；</span>', '<span style="color:#6a9955">// manual rules (Wangdao): “(” pushes directly;</span>'),
+          T('<span style="color:#6a9955">// 运算数 → 直接加入后缀表达式；</span>', '<span style="color:#6a9955">// operand -> append to output;</span>'),
+          T('<span style="color:#6a9955">// 除左括号外的运算符：弹出栈顶优先级≥自己的，再入栈；</span>', '<span style="color:#6a9955">// other operator: pop tops with precedence >= its own, then push;</span>'),
+          T('<span style="color:#6a9955">// 右括号：依次弹出直到遇到左括号（左括号也弹出）；</span>', '<span style="color:#6a9955">// “)”: pop until “(” (also pop the “(”);</span>'),
+          T('<span style="color:#6a9955">// 结束：把栈中剩余运算符依次弹出。</span>', '<span style="color:#6a9955">// end: pop whatever remains.</span>'),
           '<span style="color:#c586c0">for</span>(each char c){',
-          '  <span style="color:#c586c0">if</span>(<span style="color:#dcdcaa">isdigit</span>(c)) addbuf(c);            <span style="color:#6a9955">// operand</span>',
+          T('  <span style="color:#c586c0">if</span>(<span style="color:#dcdcaa">isdigit</span>(c)) addbuf(c);            <span style="color:#6a9955">// 运算数</span>', '  <span style="color:#c586c0">if</span>(<span style="color:#dcdcaa">isdigit</span>(c)) addbuf(c);            <span style="color:#6a9955">// operand</span>'),
           '  <span style="color:#c586c0">else if</span>(c==<span style="color:#ce9178">\'(\'</span>) Push(S,c);',
           '  <span style="color:#c586c0">else if</span>(c==<span style="color:#ce9178">\')\'</span>) { pop until \'(\' }',
           '  <span style="color:#c586c0">else</span> { <span style="color:#c586c0">while</span>(top precedence >= c) Pop; Push(S,c); }',
@@ -388,15 +388,15 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), input],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// scan the postfix expression left to right</span>',
+          T('<span style="color:#6a9955">// 从左往右扫后缀表达式</span>', '<span style="color:#6a9955">// scan the postfix expression left to right</span>'),
           '<span style="color:#c586c0">for</span>(each token c){',
           '  <span style="color:#c586c0">if</span>(operand) Push(S, c);',
           '  <span style="color:#c586c0">else</span> {',
-          '    B = Pop(S);  A = Pop(S);   <span style="color:#6a9955">// first pop is the RIGHT operand</span>',
+          T('    B = Pop(S);  A = Pop(S);   <span style="color:#6a9955">// 先弹的是右操作数</span>', '    B = Pop(S);  A = Pop(S);   <span style="color:#6a9955">// first pop is the RIGHT operand</span>'),
           '    Push(S, A <c> B);',
           '  }',
           '}',
-          '<span style="color:#c586c0">return</span> Pop(S);   <span style="color:#6a9955">// the only one left</span>'
+          T('<span style="color:#c586c0">return</span> Pop(S);   <span style="color:#6a9955">// 唯一剩下的就是结果</span>', '<span style="color:#c586c0">return</span> Pop(S);   <span style="color:#6a9955">// the only one left</span>')
         ],
         gen(d) {
           const st = [], ops = [];

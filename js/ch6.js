@@ -65,7 +65,7 @@
           '<span style="color:#c586c0">void</span> DFS(Graph G, <span style="color:#c586c0">int</span> v){',
           '  visit(v); visited[v]=TRUE;',
           '  <span style="color:#c586c0">for</span>(w=FirstNeighbor(G,v); w&gt;=0; w=NextNeighbor(G,v,w))',
-          '    <span style="color:#c586c0">if</span>(!visited[w]) DFS(G,w);   <span style="color:#6a9955">// recursion = implicit stack</span>',
+          T('    <span style="color:#c586c0">if</span>(!visited[w]) DFS(G,w);   <span style="color:#6a9955">// 递归=隐式栈</span>', '    <span style="color:#c586c0">if</span>(!visited[w]) DFS(G,w);   <span style="color:#6a9955">// recursion = implicit stack</span>'),
           '}'
         ],
         gen(d) {
@@ -142,12 +142,12 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData({}), 'primary')],
         initial: () => ({}),
         code: [
-          '<span style="color:#6a9955">// isJoin: in tree?; lowCost: shortest edge into the tree</span>',
+          T('<span style="color:#6a9955">// isJoin：是否已入树；lowCost：到树的最短边权</span>', '<span style="color:#6a9955">// isJoin: in tree?; lowCost: shortest edge into the tree</span>'),
           'isJoin[1]=TRUE; lowCost[]=edge weights to vertex 1;',
-          '<span style="color:#c586c0">for</span>(i=1; i&lt;|V|; i++){           <span style="color:#6a9955">// |V|-1 rounds</span>',
-          '  <span style="color:#6a9955">// ① pick u = not-in-tree with min lowCost</span>',
-          '  <span style="color:#6a9955">// ② isJoin[u]=TRUE; edge(u, path[u]) joins the tree</span>',
-          '  <span style="color:#6a9955">// ③ update lowCost/path through u’s edges</span>',
+          T('<span style="color:#c586c0">for</span>(i=1; i&lt;|V|; i++){           <span style="color:#6a9955">// 共 |V|-1 轮</span>', '<span style="color:#c586c0">for</span>(i=1; i&lt;|V|; i++){           <span style="color:#6a9955">// |V|-1 rounds</span>'),
+          T('  <span style="color:#6a9955">// ① 挑未入树且 lowCost 最小的顶点 u</span>', '  <span style="color:#6a9955">// ① pick u = not-in-tree with min lowCost</span>'),
+          T('  <span style="color:#6a9955">// ② isJoin[u]=TRUE，边(u, path[u]) 加入树</span>', '  <span style="color:#6a9955">// ② isJoin[u]=TRUE; edge(u, path[u]) joins the tree</span>'),
+          T('  <span style="color:#6a9955">// ③ 用 u 的所有边更新各点 lowCost/path</span>', '  <span style="color:#6a9955">// ③ update lowCost/path through u’s edges</span>'),
           '}'
         ],
         gen() {
@@ -222,13 +222,13 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData({}), 'primary')],
         initial: () => ({}),
         code: [
-          '<span style="color:#6a9955">// ① sort edges ascending ② scan them:</span>',
+          T('<span style="color:#6a9955">// ① 边按权值从小到大排序 ② 依次取边：</span>', '<span style="color:#6a9955">// ① sort edges ascending ② scan them:</span>'),
           '<span style="color:#c586c0">for</span>(each edge (u,v) in weight order){',
-          '  <span style="color:#c586c0">if</span>(Find(u) != Find(v)){   <span style="color:#6a9955">// union-find: no cycle</span>',
+          T('  <span style="color:#c586c0">if</span>(Find(u) != Find(v)){   <span style="color:#6a9955">// 并查集判断不成环</span>', '  <span style="color:#c586c0">if</span>(Find(u) != Find(v)){   <span style="color:#6a9955">// union-find: no cycle</span>'),
           '    add to MST;',
           '    Union(u, v);',
           '  }',
-          '}   <span style="color:#6a9955">// stop after |V|-1 edges</span>'
+          T('}   <span style="color:#6a9955">// 共选 |V|-1 条边为止</span>', '}   <span style="color:#6a9955">// stop after |V|-1 edges</span>')
         ],
         gen() {
           const st = [];
@@ -300,12 +300,12 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData({}), 'primary')],
         initial: () => ({}),
         code: [
-          '<span style="color:#6a9955">// v=1 is the source; final[]: settled; dist[]; path[]: predecessor</span>',
+          T('<span style="color:#6a9955">// v=1 为源点；final[]=已确定；dist[]；path[]=前驱</span>', '<span style="color:#6a9955">// v=1 is the source; final[]: settled; dist[]; path[]: predecessor</span>'),
           'final[1]=TRUE; dist[]=direct edge weights from 1;',
-          '<span style="color:#c586c0">for</span>(i=1; i&lt;|V|; i++){          <span style="color:#6a9955">// n-1 rounds</span>',
-          '  u = unsettled vertex with min dist;   <span style="color:#6a9955">// ①</span>',
-          '  final[u]=TRUE;               <span style="color:#6a9955">// ② settle u</span>',
-          '  <span style="color:#c586c0">for</span>(each neighbor v of u)          <span style="color:#6a9955">// ③ relax</span>',
+          T('<span style="color:#c586c0">for</span>(i=1; i&lt;|V|; i++){          <span style="color:#6a9955">// n-1 轮</span>', '<span style="color:#c586c0">for</span>(i=1; i&lt;|V|; i++){          <span style="color:#6a9955">// n-1 rounds</span>'),
+          T('  u = 未确定中 dist 最小的顶点;   <span style="color:#6a9955">// ①</span>', '  u = unsettled vertex with min dist;   <span style="color:#6a9955">// ①</span>'),
+          T('  final[u]=TRUE;               <span style="color:#6a9955">// ② 确定 u</span>', '  final[u]=TRUE;               <span style="color:#6a9955">// ② settle u</span>'),
+          T('  <span style="color:#c586c0">for</span>(each neighbor v of u)          <span style="color:#6a9955">// ③ 松弛</span>', T('  <span style="color:#c586c0">for</span>(u 的每个邻接点 v)          <span style="color:#6a9955">// ③ 松弛</span>', '  <span style="color:#c586c0">for</span>(each neighbor v of u)          <span style="color:#6a9955">// ③ relax</span>')),
           '    <span style="color:#c586c0">if</span>(!final[v] &amp;&amp; dist[u]+w(u,v) &lt; dist[v]){',
           '      dist[v] = dist[u] + w(u,v); path[v] = u; }',
           '}'
@@ -371,12 +371,12 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData({}), 'primary')],
         initial: () => ({}),
         code: [
-          '<span style="color:#6a9955">// A: distance matrix; path: transfer matrix (-1 = direct)</span>',
-          '<span style="color:#c586c0">for</span>(k=0; k&lt;n; k++){          <span style="color:#6a9955">// transfer vertex</span>',
-          '  <span style="color:#c586c0">for</span>(i=0; i&lt;n; i++)          <span style="color:#6a9955">// start</span>',
-          '    <span style="color:#c586c0">for</span>(j=0; j&lt;n; j++)        <span style="color:#6a9955">// end</span>',
+          T('<span style="color:#6a9955">// A：距离矩阵；path：中转点矩阵（-1=直达）</span>', '<span style="color:#6a9955">// A: distance matrix; path: transfer matrix (-1 = direct)</span>'),
+          T('<span style="color:#c586c0">for</span>(k=0; k&lt;n; k++){          <span style="color:#6a9955">// 中转点</span>', '<span style="color:#c586c0">for</span>(k=0; k&lt;n; k++){          <span style="color:#6a9955">// transfer vertex</span>'),
+          T('  <span style="color:#c586c0">for</span>(i=0; i&lt;n; i++)          <span style="color:#6a9955">// 起点</span>', '  <span style="color:#c586c0">for</span>(i=0; i&lt;n; i++)          <span style="color:#6a9955">// start</span>'),
+          T('    <span style="color:#c586c0">for</span>(j=0; j&lt;n; j++)        <span style="color:#6a9955">// 终点</span>', '    <span style="color:#c586c0">for</span>(j=0; j&lt;n; j++)        <span style="color:#6a9955">// end</span>'),
           '      <span style="color:#c586c0">if</span>(A[i][k]+A[k][j] &lt; A[i][j]){',
-          '        A[i][j] = A[i][k]+A[k][j];  <span style="color:#6a9955">// shorter via k</span>',
+          T('        A[i][j] = A[i][k]+A[k][j];  <span style="color:#6a9955">// 借 k 中转更短</span>', '        A[i][j] = A[i][k]+A[k][j];  <span style="color:#6a9955">// shorter via k</span>'),
           '        path[i][j] = k;',
           '      }',
           '}'
@@ -441,14 +441,14 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData({}), 'primary')],
         initial: () => ({}),
         code: [
-          '<span style="color:#6a9955">// indegree[]: in-degree table; Stack: vertices with in-degree 0</span>',
+          T('<span style="color:#6a9955">// indegree[]：入度表；Stack：入度为0的顶点</span>', '<span style="color:#6a9955">// indegree[]: in-degree table; Stack: vertices with in-degree 0</span>'),
           '<span style="color:#c586c0">for</span>(i=0; i&lt;n; i++) <span style="color:#c586c0">if</span>(indegree[i]==0) Push(S,i);',
           '<span style="color:#c586c0">while</span>(!IsEmpty(S)){',
-          '  Pop(S, v); print(v);  <span style="color:#6a9955">// output topological order</span>',
+          T('  Pop(S, v); print(v);  <span style="color:#6a9955">// 输出拓扑序列</span>', '  Pop(S, v); print(v);  <span style="color:#6a9955">// output topological order</span>'),
           '  <span style="color:#c586c0">for</span>(each neighbor w of v){',
-          '    <span style="color:#c586c0">if</span>(--indegree[w]==0) Push(S,w);  <span style="color:#6a9955">// remove outgoing edge</span>',
+          T('    <span style="color:#c586c0">if</span>(--indegree[w]==0) Push(S,w);  <span style="color:#6a9955">// 删除出边</span>', '    <span style="color:#c586c0">if</span>(--indegree[w]==0) Push(S,w);  <span style="color:#6a9955">// remove outgoing edge</span>'),
           '  }',
-          '}  <span style="color:#6a9955">// printed &lt; n ⇒ cycle exists!</span>'
+          T('}  <span style="color:#6a9955">// 输出顶点数 &lt; n ⇒ 有回路！</span>', '}  <span style="color:#6a9955">// printed &lt; n ⇒ cycle exists!</span>')
         ],
         gen() {
           const st = [];
@@ -512,12 +512,12 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData({}), 'primary')],
         initial: () => ({}),
         code: [
-          '<span style="color:#6a9955">// ve: forward in topo order (max); vl: backward (min)</span>',
-          've(source)=0;   ve(k) = max{ ve(j)+w(j,k) }',
-          'vl(sink)=ve(sink); vl(k) = min{ vl(j)-w(k,j) }',
-          'activity a&lt;j,k,w&gt;: e = ve(j);  l = vl(k) - w;',
-          '<span style="color:#c586c0">if</span>(l - e == 0) → <b>critical activity</b> (no slack)',
-          '<span style="color:#6a9955">// critical path = all-critical route; length = shortest schedule</span>'
+          T('<span style="color:#6a9955">// ve：按拓扑序正推（取最大）vl：按逆拓扑序回推（取最小）</span>', '<span style="color:#6a9955">// ve: forward in topo order (max); vl: backward (min)</span>'),
+          T('ve(源点)=0;   ve(k) = max{ ve(j)+w(j,k) }', 've(source)=0;   ve(k) = max{ ve(j)+w(j,k) }'),
+          T('vl(汇点)=ve(汇点); vl(k) = min{ vl(j)-w(k,j) }', 'vl(sink)=ve(sink); vl(k) = min{ vl(j)-w(k,j) }'),
+          T('活动 a&lt;j,k,w&gt;：e = ve(j);  l = vl(k) - w;', 'activity a&lt;j,k,w&gt;: e = ve(j);  l = vl(k) - w;'),
+          T('<span style="color:#c586c0">if</span>(l - e == 0) → <b>关键活动</b>（不许延误）', '<span style="color:#c586c0">if</span>(l - e == 0) → <b>critical activity</b> (no slack)'),
+          T('<span style="color:#6a9955">// 关键路径 = 源点→汇点全由关键活动组成，长度=最短工期</span>', '<span style="color:#6a9955">// critical path = all-critical route; length = shortest schedule</span>')
         ],
         gen() {
           const st = [];

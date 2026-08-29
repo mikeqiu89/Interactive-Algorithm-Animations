@@ -31,12 +31,12 @@
           '<span style="color:#c586c0">int</span> Binary_Search(SSTable L, ElemType key){',
           '  <span style="color:#c586c0">int</span> low=0, high=L.TableLen-1, mid;',
           '  <span style="color:#c586c0">while</span>(low&lt;=high){',
-          '    mid = (low+high)/2;        <span style="color:#6a9955">// round down</span>',
+          T('    mid = (low+high)/2;        <span style="color:#6a9955">// 向下取整</span>', '    mid = (low+high)/2;        <span style="color:#6a9955">// round down</span>'),
           '    <span style="color:#c586c0">if</span>(L.elem[mid]==key) <span style="color:#c586c0">return</span> mid;',
-          '    <span style="color:#c586c0">else if</span>(L.elem[mid] &gt; key) high = mid-1;  <span style="color:#6a9955">// search left half</span>',
-          '    <span style="color:#c586c0">else</span> low = mid+1;         <span style="color:#6a9955">// search right half</span>',
+          T('    <span style="color:#c586c0">else if</span>(L.elem[mid] &gt; key) high = mid-1;  <span style="color:#6a9955">// 查左半</span>', '    <span style="color:#c586c0">else if</span>(L.elem[mid] &gt; key) high = mid-1;  <span style="color:#6a9955">// search left half</span>'),
+          T('    <span style="color:#c586c0">else</span> low = mid+1;         <span style="color:#6a9955">// 查右半</span>', '    <span style="color:#c586c0">else</span> low = mid+1;         <span style="color:#6a9955">// search right half</span>'),
           '  }',
-          '  <span style="color:#c586c0">return</span> -1;   <span style="color:#6a9955">// failed</span>',
+          T('  <span style="color:#c586c0">return</span> -1;   <span style="color:#6a9955">// 查找失败</span>', '  <span style="color:#c586c0">return</span> -1;   <span style="color:#6a9955">// failed</span>'),
           '}'
         ],
         gen(d) {
@@ -143,8 +143,8 @@
           '    T = key &lt; T-&gt;data ? T-&gt;lchild : T-&gt;rchild;',
           '  <span style="color:#c586c0">return</span> T;',
           '}',
-          '<span style="color:#6a9955">// insert: attach at the failed search spot (new nodes are leaves)</span>',
-          '<span style="color:#6a9955">// delete: two children → replace with inorder predecessor/successor</span>'
+          T('<span style="color:#6a9955">// 插入：查找失败处挂新结点（新插入的都是叶子）</span>', '<span style="color:#6a9955">// insert: attach at the failed search spot (new nodes are leaves)</span>'),
+          T('<span style="color:#6a9955">// 删除：双子树时用「中序前驱/后继」替代，再删那个前驱/后继</span>', '<span style="color:#6a9955">// delete: two children → replace with inorder predecessor/successor</span>')
         ],
         gen(d) {
           const st = [];
@@ -237,13 +237,13 @@
           btn(T('触发LR：50 30 70 10 40 35', 'Trigger LR: 50 30 70 10 40 35'), () => { input.value = '50 30 70 10 40 35'; pl.setData(mk()); })],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// imbalance types (A = smallest unbalanced subtree root):</span>',
-          '<span style="color:#6a9955">// LL: left child’s left → right spin</span>',
-          '<span style="color:#6a9955">// RR: right child’s right → left spin</span>',
-          '<span style="color:#6a9955">// LR: left child’s right → left spin, then right</span>',
-          '<span style="color:#6a9955">// RL: right child’s left → right spin, then left</span>',
-          'f = A’s parent;  p = child on the insert side;  gf = one level up;',
-          'right spin: p=A-&gt;lchild; A-&gt;lchild=p-&gt;rchild; p-&gt;rchild=A; f-&gt;? = p;'
+          T('<span style="color:#6a9955">// 插入后检查平衡因子，失衡类型（A=最小不平衡子树根）：</span>', '<span style="color:#6a9955">// imbalance types (A = smallest unbalanced subtree root):</span>'),
+          T('<span style="color:#6a9955">// LL：A 的左孩子的左边 → 右单旋</span>', '<span style="color:#6a9955">// LL: left child’s left → right spin</span>'),
+          T('<span style="color:#6a9955">// RR：A 的右孩子的右边 → 左单旋</span>', '<span style="color:#6a9955">// RR: right child’s right → left spin</span>'),
+          T('<span style="color:#6a9955">// LR：A 的左孩子的右边 → 先左旋后右旋</span>', '<span style="color:#6a9955">// LR: left child’s right → left spin, then right</span>'),
+          T('<span style="color:#6a9955">// RL：A 的右孩子的左边 → 先右旋后左旋</span>', '<span style="color:#6a9955">// RL: right child’s left → right spin, then left</span>'),
+          T('f = A 的父结点;  p = 新结点插入方向的孩子;  gf = 更上层;', 'f = A’s parent;  p = child on the insert side;  gf = one level up;'),
+          T('右旋: p=A-&gt;lchild; A-&gt;lchild=p-&gt;rchild; p-&gt;rchild=A; f-&gt;? = p;', 'right spin: p=A-&gt;lchild; A-&gt;lchild=p-&gt;rchild; p-&gt;rchild=A; f-&gt;? = p;')
         ],
         gen(d) {
           const st = [];
@@ -372,14 +372,14 @@
           btn(T('触发叔红变色：20 10 30 5 15 1', 'Trigger red-uncle: 20 10 30 5 15 1'), () => { input.value = '20 10 30 5 15 1'; pl.setData(mk()); })],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// properties: red/black nodes; black root & nil leaves; no red-red; equal black heights</span>',
-          'find the BST spot; insert the new node <b>red</b>;',
-          '<span style="color:#c586c0">while</span>(parent is red){',
-          '  <span style="color:#c586c0">if</span>(uncle is red) { dye parent & uncle black, grandparent red, go up; }',
-          '  <span style="color:#c586c0">else</span> { LL/RR: rotate + swap colors (parent black, grandparent red);',
-          '          LR/RL: small rotation into LL/RR, then rotate + swap colors; break; }',
+          T('<span style="color:#6a9955">// 性质：①结点红或黑 ②根黑 ③叶(nil)黑 ④红结点孩子必黑 ⑤黑高相等</span>', '<span style="color:#6a9955">// properties: red/black nodes; black root & nil leaves; no red-red; equal black heights</span>'),
+          T('新结点先查 BST 位置，<b>染红</b>插入;', 'find the BST spot; insert the new node <b>red</b>;'),
+          T('<span style="color:#c586c0">while</span>(父结点为红){', '<span style="color:#c586c0">while</span>(parent is red){'),
+          T('  <span style="color:#c586c0">if</span>(叔叔为红) { 父、叔染黑，祖父染红，向上继续查; }', '  <span style="color:#c586c0">if</span>(uncle is red) { dye parent & uncle black, grandparent red, go up; }'),
+          T('  <span style="color:#c586c0">else</span> { LL/RR: 旋转+换色（父黑祖父红）;', '  <span style="color:#c586c0">else</span> { LL/RR: rotate + swap colors (parent black, grandparent red);'),
+          T('          LR/RL: 先小旋转成 LL/RR 再旋转+换色; break; }', '          LR/RL: small rotation into LL/RR, then rotate + swap colors; break; }'),
           '}',
-          'dye the root black;'
+          T('根结点染黑;', 'dye the root black;')
         ],
         gen(d) {
           const st = [];
@@ -494,14 +494,14 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), input],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// order-3 B-tree: 1~2 keys per node, 2~3 subtrees</span>',
-          '① search down to the lowest terminal node and insert;',
-          '② if key count > m-1 = 2 → <b>split</b>:',
-          '   take the middle key (⌈m/2⌉ = 2nd),',
-          '   left half stays, right half becomes a new node,',
-          '   the middle key rises into the parent;',
-          '③ the parent may overflow too → keep splitting (up to the root)',
-          '<span style="color:#6a9955">// root split ⇒ height +1 (the only way a B-tree grows)</span>'
+          T('<span style="color:#6a9955">// 3阶B树：每结点关键字数 1~2，子树 2~3 棵</span>', '<span style="color:#6a9955">// order-3 B-tree: 1~2 keys per node, 2~3 subtrees</span>'),
+          T('① 用「查找」定位到最底层终端结点并插入;', '① search down to the lowest terminal node and insert;'),
+          T('② 若关键字数 > m-1 = 2 → <b>分裂</b>：', '② if key count > m-1 = 2 → <b>split</b>:'),
+          T('   取中间位置 ⌈m/2⌉ = 2 的关键字，', '   take the middle key (⌈m/2⌉ = 2nd),'),
+          T('   左半留本结点，右半建新结点，', '   left half stays, right half becomes a new node,'),
+          T('   中间关键字插入父结点;', '   the middle key rises into the parent;'),
+          T('③ 父结点也可能溢出 → 继续分裂（可传到根）', '③ the parent may overflow too → keep splitting (up to the root)'),
+          T('<span style="color:#6a9955">// 根分裂 ⇒ 树高 +1（B树长高的唯一方式）</span>', '<span style="color:#6a9955">// root split ⇒ height +1 (the only way a B-tree grows)</span>')
         ],
         gen(d) {
           const st = [];
@@ -619,11 +619,11 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), input],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// division method: H(key) = key % p (largest prime ≤ m)</span>',
+          T('<span style="color:#6a9955">// 除留余数法：H(key) = key % p（p 取不大于 m 的最大质数）</span>', '<span style="color:#6a9955">// division method: H(key) = key % p (largest prime ≤ m)</span>'),
           'Insert(key):  i = H(key);',
-          '  new node s; s-&gt;data = key;',
-          '  s-&gt;next = G[i].next;  G[i].next = s;  <span style="color:#6a9955">// head insert O(1)</span>',
-          '<span style="color:#6a9955">// synonyms (colliding keys) share one bucket’s chain</span>'
+          T('  新结点 s; s-&gt;data = key;', '  new node s; s-&gt;data = key;'),
+          T('  s-&gt;next = G[i].next;  G[i].next = s;  <span style="color:#6a9955">// 头插 O(1)</span>', '  s-&gt;next = G[i].next;  G[i].next = s;  <span style="color:#6a9955">// head insert O(1)</span>'),
+          T('<span style="color:#6a9955">// 同义词（冲突元素）在同一个桶的链表里</span>', '<span style="color:#6a9955">// synonyms (colliding keys) share one bucket’s chain</span>')
         ],
         gen(d) {
           const st = [];
@@ -695,13 +695,13 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), input],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// linear probing: on collision step one slot (mod m)</span>',
+          T('<span style="color:#6a9955">// 线性探测：冲突就往后挪一格（模 m 循环）</span>', '<span style="color:#6a9955">// linear probing: on collision step one slot (mod m)</span>'),
           'Probe: dᵢ = (H(key) + d) % m ,  d = 0,1,2,…',
-          'insert: walk the probe sequence to the first free slot;',
-          'search: walk the probe sequence; an empty slot ⇒ failed;',
-          'delete: only a “deleted” mark —',
-          '  <span style="color:#6a9955">// truly emptying a slot truncates the probe chain</span>',
-          '<span style="color:#6a9955">// quadratic probing d=0,1,-1,4,-4,… eases clustering</span>'
+          T('插入：沿探测序列找第一个空位;', 'insert: walk the probe sequence to the first free slot;'),
+          T('查找：沿探测序列比较，遇到空位 ⇒ 失败;', 'search: walk the probe sequence; an empty slot ⇒ failed;'),
+          T('删除：只能「擦除法」打删除标记 ——', 'delete: only a “deleted” mark —'),
+          T('  <span style="color:#6a9955">// 直接置空会截断探测链，后面的同义词找不到了</span>', '  <span style="color:#6a9955">// truly emptying a slot truncates the probe chain</span>'),
+          T('<span style="color:#6a9955">// 平方探测 d=0,1,-1,4,-4,… 缓解堆积</span>', '<span style="color:#6a9955">// quadratic probing d=0,1,-1,4,-4,… eases clustering</span>')
         ],
         gen(d) {
           const st = [];

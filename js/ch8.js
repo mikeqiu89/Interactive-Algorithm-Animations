@@ -39,12 +39,12 @@
     '<span>' + T('空间 O(1)', 'Space O(1)') + '</span><span>' + T('最好 O(n)（有序）', 'best O(n) (sorted)') + '</span><span>' + T('最坏/平均 O(n²)', 'worst/avg O(n²)') + '</span><b>' + T('稳定', 'stable') + '</b>',
     [
       '<span style="color:#c586c0">void</span> InsertSort(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> n){',
-      '  <span style="color:#c586c0">for</span>(i=2; i&lt;=n; i++)            <span style="color:#6a9955">// insert A[2..n] one by one</span>',
+      T('  <span style="color:#c586c0">for</span>(i=2; i&lt;=n; i++)            <span style="color:#6a9955">// 依次插入 A[2..n]</span>', '  <span style="color:#c586c0">for</span>(i=2; i&lt;=n; i++)            <span style="color:#6a9955">// insert A[2..n] one by one</span>'),
       '    <span style="color:#c586c0">if</span>(A[i] &lt; A[i-1]){',
-      '      A[0] = A[i];               <span style="color:#6a9955">// sentinel holds the key</span>',
+      T('      A[0] = A[i];               <span style="color:#6a9955">// 哨兵暂存待插入元素</span>', '      A[0] = A[i];               <span style="color:#6a9955">// sentinel holds the key</span>'),
       '      <span style="color:#c586c0">for</span>(j=i-1; A[0]&lt;A[j]; --j)',
-      '        A[j+1] = A[j];           <span style="color:#6a9955">// shift right</span>',
-      '      A[j+1] = A[0];             <span style="color:#6a9955">// drop into place</span>',
+      T('        A[j+1] = A[j];           <span style="color:#6a9955">// 后移</span>', '        A[j+1] = A[j];           <span style="color:#6a9955">// shift right</span>'),
+      T('      A[j+1] = A[0];             <span style="color:#6a9955">// 放入空位</span>', '      A[j+1] = A[0];             <span style="color:#6a9955">// drop into place</span>'),
       '    }',
       '}'
     ],
@@ -115,8 +115,8 @@
     '<span>' + T('空间 O(1)', 'Space O(1)') + '</span><span>' + T('时间约 O(n^1.3)，最坏 O(n²)', '≈O(n^1.3), worst O(n²)') + '</span><b>' + T('不稳定', 'unstable') + '</b><span>' + T('仅适用于顺序表', 'sequential lists only') + '</span>',
     [
       '<span style="color:#c586c0">void</span> ShellSort(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> n){',
-      '  <span style="color:#c586c0">for</span>(d=n/2; d&gt;=1; d=d/2)      <span style="color:#6a9955">// increments</span>',
-      '    <span style="color:#c586c0">for</span>(i=d+1; i&lt;=n; ++i)      <span style="color:#6a9955">// groups interleaved</span>',
+      T('  <span style="color:#c586c0">for</span>(d=n/2; d&gt;=1; d=d/2)      <span style="color:#6a9955">// 增量变化</span>', '  <span style="color:#c586c0">for</span>(d=n/2; d&gt;=1; d=d/2)      <span style="color:#6a9955">// increments</span>'),
+      T('    <span style="color:#c586c0">for</span>(i=d+1; i&lt;=n; ++i)      <span style="color:#6a9955">// 各子表交替插入</span>', '    <span style="color:#c586c0">for</span>(i=d+1; i&lt;=n; ++i)      <span style="color:#6a9955">// groups interleaved</span>'),
       '      <span style="color:#c586c0">if</span>(A[i]&lt;A[i-d]){',
       '        A[0]=A[i];',
       '        <span style="color:#c586c0">for</span>(j=i-d; j&gt;0 &amp;&amp; A[0]&lt;A[j]; j-=d) A[j+d]=A[j];',
@@ -155,10 +155,10 @@
     [
       '<span style="color:#c586c0">void</span> BubbleSort(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> n){',
       '  <span style="color:#c586c0">for</span>(i=0; i&lt;n-1; i++){',
-      '    flag = <span style="color:#569cd6">false</span>;               <span style="color:#6a9955">// swapped this pass?</span>',
-      '    <span style="color:#c586c0">for</span>(j=n-1; j&gt;i; j--)       <span style="color:#6a9955">// adjacent pairs, back to front</span>',
+      T('    flag = <span style="color:#569cd6">false</span>;               <span style="color:#6a9955">// 本趟是否交换</span>', '    flag = <span style="color:#569cd6">false</span>;               <span style="color:#6a9955">// swapped this pass?</span>'),
+      T('    <span style="color:#c586c0">for</span>(j=n-1; j&gt;i; j--)       <span style="color:#6a9955">// 从后往前两两比较</span>', '    <span style="color:#c586c0">for</span>(j=n-1; j&gt;i; j--)       <span style="color:#6a9955">// adjacent pairs, back to front</span>'),
       '      <span style="color:#c586c0">if</span>(A[j-1]&gt;A[j]){ swap; flag=<span style="color:#569cd6">true</span>; }',
-      '    <span style="color:#c586c0">if</span>(!flag) <span style="color:#c586c0">return</span>;          <span style="color:#6a9955">// no swap → sorted</span>',
+      T('    <span style="color:#c586c0">if</span>(!flag) <span style="color:#c586c0">return</span>;          <span style="color:#6a9955">// 一趟没交换→已有序</span>', '    <span style="color:#c586c0">if</span>(!flag) <span style="color:#c586c0">return</span>;          <span style="color:#6a9955">// no swap → sorted</span>'),
       '  }',
       '}'
     ],
@@ -192,20 +192,20 @@
     [
       '<span style="color:#c586c0">void</span> QuickSort(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> low, <span style="color:#c586c0">int</span> high){',
       '  <span style="color:#c586c0">if</span>(low &lt; high){',
-      '    pivotpos = Partition(A, low, high);  <span style="color:#6a9955">// partition</span>',
-      '    QuickSort(A, low, pivotpos-1);       <span style="color:#6a9955">// left part</span>',
-      '    QuickSort(A, pivotpos+1, high);      <span style="color:#6a9955">// right part</span>',
+      T('    pivotpos = Partition(A, low, high);  <span style="color:#6a9955">// 划分</span>', '    pivotpos = Partition(A, low, high);  <span style="color:#6a9955">// partition</span>'),
+      T('    QuickSort(A, low, pivotpos-1);       <span style="color:#6a9955">// 左子表</span>', '    QuickSort(A, low, pivotpos-1);       <span style="color:#6a9955">// left part</span>'),
+      T('    QuickSort(A, pivotpos+1, high);      <span style="color:#6a9955">// 右子表</span>', '    QuickSort(A, pivotpos+1, high);      <span style="color:#6a9955">// right part</span>'),
       '  }',
       '}',
       '<span style="color:#c586c0">int</span> Partition(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> low, <span style="color:#c586c0">int</span> high){',
       '  pivot = A[low];',
       '  <span style="color:#c586c0">while</span>(low &lt; high){',
       '    <span style="color:#c586c0">while</span>(low&lt;high &amp;&amp; A[high]&gt;=pivot) --high;',
-      '    A[low] = A[high];                    <span style="color:#6a9955">// small to the left</span>',
+      T('    A[low] = A[high];                    <span style="color:#6a9955">// 小的丢左边</span>', '    A[low] = A[high];                    <span style="color:#6a9955">// small to the left</span>'),
       '    <span style="color:#c586c0">while</span>(low&lt;high &amp;&amp; A[low]&lt;=pivot) ++low;',
-      '    A[high] = A[low];                    <span style="color:#6a9955">// large to the right</span>',
+      T('    A[high] = A[low];                    <span style="color:#6a9955">// 大的丢右边</span>', '    A[high] = A[low];                    <span style="color:#6a9955">// large to the right</span>'),
       '  }',
-      '  A[low] = pivot;  <span style="color:#c586c0">return</span> low;   <span style="color:#6a9955">// pivot lands</span>',
+      T('  A[low] = pivot;  <span style="color:#c586c0">return</span> low;   <span style="color:#6a9955">// 枢轴归位</span>', '  A[low] = pivot;  <span style="color:#c586c0">return</span> low;   <span style="color:#6a9955">// pivot lands</span>'),
       '}'
     ],
     function (d) {
@@ -243,7 +243,7 @@
     [
       '<span style="color:#c586c0">void</span> SelectSort(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> n){',
       '  <span style="color:#c586c0">for</span>(i=0; i&lt;n-1; i++){',
-      '    min = i;                       <span style="color:#6a9955">// track the minimum’s index</span>',
+      T('    min = i;                       <span style="color:#6a9955">// 记录最小元素位置</span>', '    min = i;                       <span style="color:#6a9955">// track the minimum’s index</span>'),
       '    <span style="color:#c586c0">for</span>(j=i+1; j&lt;n; j++)',
       '      <span style="color:#c586c0">if</span>(A[j]&lt;A[min]) min=j;',
       '    <span style="color:#c586c0">if</span>(min!=i) swap(A[i], A[min]);',
@@ -292,18 +292,18 @@
         initial: mk,
         code: [
           '<span style="color:#c586c0">void</span> BuildMaxHeap(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> len){',
-          '  <span style="color:#c586c0">for</span>(i=len/2; i&gt;=1; i--)  <span style="color:#6a9955">// check internal nodes back to front</span>',
+          T('  <span style="color:#c586c0">for</span>(i=len/2; i&gt;=1; i--)  <span style="color:#6a9955">// 从后往前检查所有非终端结点</span>', '  <span style="color:#c586c0">for</span>(i=len/2; i&gt;=1; i--)  <span style="color:#6a9955">// check internal nodes back to front</span>'),
           '    HeadAdjust(A, i, len);',
           '}',
-          '<span style="color:#c586c0">void</span> HeadAdjust(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> k, <span style="color:#c586c0">int</span> len){  <span style="color:#6a9955">// sift down</span>',
+          T('<span style="color:#c586c0">void</span> HeadAdjust(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> k, <span style="color:#c586c0">int</span> len){  <span style="color:#6a9955">// 下沉</span>', '<span style="color:#c586c0">void</span> HeadAdjust(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> k, <span style="color:#c586c0">int</span> len){  <span style="color:#6a9955">// sift down</span>'),
           '  A[0]=A[k];',
-          '  <span style="color:#c586c0">for</span>(i=2*k; i&lt;=len; i*=2){     <span style="color:#6a9955">// follow the larger child</span>',
+          T('  <span style="color:#c586c0">for</span>(i=2*k; i&lt;=len; i*=2){     <span style="color:#6a9955">// 沿大的孩子下沉</span>', '  <span style="color:#c586c0">for</span>(i=2*k; i&lt;=len; i*=2){     <span style="color:#6a9955">// follow the larger child</span>'),
           '    <span style="color:#c586c0">if</span>(i&lt;len &amp;&amp; A[i]&lt;A[i+1]) i++;',
           '    <span style="color:#c586c0">if</span>(A[0]&gt;=A[i]) <span style="color:#c586c0">break</span>; <span style="color:#c586c0">else</span> { A[k]=A[i]; k=i; }',
           '  }',
           '  A[k]=A[0];',
           '}',
-          '<span style="color:#6a9955">// sort: swap(A[1],A[len--]); HeadAdjust(A,1,len);</span>'
+          T('<span style="color:#6a9955">// 排序：swap(A[1],A[len--]); HeadAdjust(A,1,len);</span>', '<span style="color:#6a9955">// sort: swap(A[1],A[len--]); HeadAdjust(A,1,len);</span>')
         ],
         gen(d) {
           const st = [], a = d.a.slice(), n = a.length;
@@ -400,13 +400,13 @@
     '<span>' + T('空间 O(n)（辅助数组）', 'Space O(n) (aux array)') + '</span><span>' + T('时间恒 O(nlog₂n)', 'always O(nlog₂n)') + '</span><b>' + T('稳定', 'stable') + '</b><span>' + T('可用于外部排序、链表', 'used by external sort & lists') + '</span>',
     [
       '<span style="color:#c586c0">void</span> Merge(<span style="color:#c586c0">int</span> A[], <span style="color:#c586c0">int</span> low, <span style="color:#c586c0">int</span> mid, <span style="color:#c586c0">int</span> high){',
-      '  <span style="color:#6a9955">// A[low..mid] and A[mid+1..high] are each sorted</span>',
+      T('  <span style="color:#6a9955">// A[low..mid] 与 A[mid+1..high] 各自有序</span>', '  <span style="color:#6a9955">// A[low..mid] and A[mid+1..high] are each sorted</span>'),
       '  i=low, j=mid+1, k=low;',
-      '  <span style="color:#c586c0">while</span>(i&lt;=mid &amp;&amp; j&lt;=high)   <span style="color:#6a9955">// two pointers take the smaller</span>',
-      '    B[k++] = A[i]&lt;=A[j] ? A[i++] : A[j++];   <span style="color:#6a9955">// ≤ keeps it stable</span>',
-      '  <span style="color:#c586c0">while</span>(i&lt;=mid)  B[k++]=A[i++];  <span style="color:#6a9955">// tail</span>',
+      T('  <span style="color:#c586c0">while</span>(i&lt;=mid &amp;&amp; j&lt;=high)   <span style="color:#6a9955">// 双指针取小者</span>', '  <span style="color:#c586c0">while</span>(i&lt;=mid &amp;&amp; j&lt;=high)   <span style="color:#6a9955">// two pointers take the smaller</span>'),
+      T('    B[k++] = A[i]&lt;=A[j] ? A[i++] : A[j++];   <span style="color:#6a9955">// ≤ 保证稳定</span>', '    B[k++] = A[i]&lt;=A[j] ? A[i++] : A[j++];   <span style="color:#6a9955">// ≤ keeps it stable</span>'),
+      T('  <span style="color:#c586c0">while</span>(i&lt;=mid)  B[k++]=A[i++];  <span style="color:#6a9955">// 收尾</span>', '  <span style="color:#c586c0">while</span>(i&lt;=mid)  B[k++]=A[i++];  <span style="color:#6a9955">// tail</span>'),
       '  <span style="color:#c586c0">while</span>(j&lt;=high) B[k++]=A[j++];',
-      '  <span style="color:#c586c0">for</span>(k=low; k&lt;=high; k++) A[k]=B[k];  <span style="color:#6a9955">// copy back</span>',
+      T('  <span style="color:#c586c0">for</span>(k=low; k&lt;=high; k++) A[k]=B[k];  <span style="color:#6a9955">// 拷回</span>', '  <span style="color:#c586c0">for</span>(k=low; k&lt;=high; k++) A[k]=B[k];  <span style="color:#6a9955">// copy back</span>'),
       '}'
     ],
     function (d) {
@@ -459,12 +459,12 @@
         controls: [btn(T('重新演示', 'Replay'), () => pl.setData(mk()), 'primary'), input],
         initial: mk,
         code: [
-          '<span style="color:#6a9955">// d passes of “distribute-collect”: pass k uses digit 10^k</span>',
+          T('<span style="color:#6a9955">// d 趟「分配-收集」：第 k 趟按 10^k 位</span>', '<span style="color:#6a9955">// d passes of “distribute-collect”: pass k uses digit 10^k</span>'),
           '<span style="color:#c586c0">for</span>(k=0; k&lt;d; k++){',
-          '  distribute: put each element into Q[0..9] by its k-th digit;',
-          '  collect: concatenate Q0..Q9 in order;',
+          T('  分配：每个元素按第 k 位数字放入对应队列 Q[0..9];', '  distribute: put each element into Q[0..9] by its k-th digit;'),
+          T('  收集：Q0..Q9 依次首尾相接;', '  collect: concatenate Q0..Q9 in order;'),
           '}',
-          '<span style="color:#6a9955">// each queue is FIFO → stability is preserved</span>'
+          T('<span style="color:#6a9955">// 每个队列先进先出 → 稳定性得以保证</span>', '<span style="color:#6a9955">// each queue is FIFO → stability is preserved</span>')
         ],
         gen(d) {
           const st = [];
