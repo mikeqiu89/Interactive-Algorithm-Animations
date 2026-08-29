@@ -273,8 +273,13 @@ class Player {
     this.cfg = cfg;
     DSV.players.push(this);
     const P = DSV.palette;
+    const meta = (cfg.host && cfg.host.__viz) || {};
+    cfg.title = cfg.title || meta.title;
+    cfg.desc = cfg.desc || meta.desc;
+    cfg.complexity = cfg.complexity || meta.complexity;
+    cfg.code = cfg.code || meta.code;
     const card = el('div', 'viz-card');
-    card.appendChild(el('h3', '', cfg.title));
+    card.appendChild(el('h3', '', cfg.title || ''));
     if (cfg.desc) card.appendChild(el('p', 'viz-desc', cfg.desc));
     if (cfg.complexity) card.appendChild(el('div', 'cx-tags', cfg.complexity));
 

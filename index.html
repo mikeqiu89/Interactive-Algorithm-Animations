@@ -99,6 +99,7 @@
         cfg.host = document.querySelector('#ch-' + ch.id + ' .viz-list');
         const wrap = el('div', 'viz-wrap');
         wrap.id = 'viz-' + ch.id + '-' + cfg.slug;
+        wrap.__viz = cfg;
         cfg.host.appendChild(wrap);
         cfg.host = wrap;
         cfg.build.call(wrap);
