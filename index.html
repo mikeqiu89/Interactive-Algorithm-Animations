@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据结构算法可视化 · 学习手册</title>
+<script>
+  // 主题优先级：?theme= 参数 > localStorage 记忆 > 默认黑夜
+  document.documentElement.dataset.theme =
+    new URLSearchParams(location.search).get('theme') ||
+    (function () { try { return localStorage.getItem('dsv-theme'); } catch (e) { return null; } })() ||
+    'dark';
+  // 语言优先级：?lang= 参数 > localStorage 记忆 > 默认中文
+  window.__DSV_LANG =
+    new URLSearchParams(location.search).get('lang') ||
+    (function () { try { return localStorage.getItem('dsv-lang'); } catch (e) { return null; } })() ||
+    'zh';
+  document.documentElement.dataset.lang = window.__DSV_LANG;
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button id="themeToggle" class="theme-toggle" title="切换 白天 / 黑夜 模式">☀️</button>
+<button id="langToggle" class="theme-toggle lang-toggle" title="Switch language / 切换语言">EN</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">DS</div>
+      <div>
+        <h1 data-zh="数据结构算法可视化" data-en="Data Structure Algorithms">数据结构算法可视化</h1>
+        <span data-zh="依据《数据结构复习》整理 · 共8章" data-en="Based on the Data Structures review · 8 chapters">依据《数据结构复习》整理 · 共8章</span>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <main class="main" id="main">
+    <header class="hero">
+      <h2 data-zh="把书上的算法「跑」给你看" data-en="Watch the Book's Algorithms Run">把书上的算法「跑」给你看</h2>
+      <p data-zh="本书（王道数据结构复习）覆盖的全部核心算法均已做成可交互动画：<b>点击左侧章节跳转</b>，每个算法支持 <b>单步执行 / 自动播放 / 自定义数据</b>，并同步高亮书中对应的伪代码与考点提示。"
+         data-en="Every core algorithm from the review book is turned into an interactive animation: <b>pick a chapter on the left</b>, then <b>step through, auto-play, or feed your own data</b> — with the matching pseudocode and exam tips highlighted alongside.">本书（王道数据结构复习）覆盖的全部核心算法均已做成可交互动画：<b>点击左侧章节跳转</b>，每个算法支持 <b>单步执行 / 自动播放 / 自定义数据</b>，并同步高亮书中对应的伪代码与考点提示。</p>
+      <div class="hero-tags">
+        <span data-zh="⏯ 单步 + 自动播放" data-en="⏯ Step & auto-play">⏯ 单步 + 自动播放</span><span data-zh="✏️ 自定义输入" data-en="✏️ Custom input">✏️ 自定义输入</span><span data-zh="💻 同步伪代码" data-en="💻 Synced pseudocode">💻 同步伪代码</span><span data-zh="🎯 复杂度 & 稳定性标注" data-en="🎯 Complexity & stability">🎯 复杂度 & 稳定性标注</span>
+      </div>
+    </header>
+    <div id="content"></div>
+    <footer data-zh="依据《数据结构复习.pdf》整理制作 · 仅用于个人学习" data-en="Built from the Data Structures review PDF · for personal study only">依据《数据结构复习.pdf》整理制作 · 仅用于个人学习</footer>
+  </main>
+</div>
+<script src="js/common.js"></script>
+<script src="js/ch1.js"></script>
+<script src="js/ch2.js"></script>
+<script src="js/ch3.js"></script>
+<script src="js/ch4.js"></script>
+<script src="js/ch5.js"></script>
+<script src="js/ch6.js"></script>
+<script src="js/ch7.js"></script>
+<script src="js/ch8.js"></script>
+<script>
+// 构建导航与内容
+(function build() {
+  const nav = document.getElementById('nav');
+  const content = document.getElementById('content');
+  DSV.chapters.forEach((ch, ci) => {
+    const sec = el('section', 'chapter');
+    sec.id = 'ch-' + ch.id;
+    sec.appendChild(el('h2', 'ch-title', `<span class="ch-icon">${ch.icon}</span> ${ch.title}`));
+    if (ch.intro) sec.appendChild(el('p', 'ch-intro', ch.intro));
+    const grid = el('div', 'viz-list');
+    ch.viz.forEach(cfg => { cfg.host = grid; });
+    sec.appendChild(grid);
+    content.appendChild(sec);
+
+    const item = el('a', 'nav-item', `<span class="ni-icon">${ch.icon}</span><span>${ch.title}</span><em>${ch.viz.length}</em>`);
+    item.href = '#ch-' + ch.id;
+    nav.appendChild(item);
+    const sub = el('div', 'nav-sub');
+    ch.viz.forEach(cfg => {
+      const s = el('a', '', cfg.title.replace(/^[^·]*·\s*/, ''));
+      s.href = '#viz-' + ch.id + '-' + cfg.slug;
+      sub.appendChild(s);
+    });
+    nav.appendChild(sub);
+  });
+  // 滚动高亮
+  const items = [...nav.querySelectorAll('.nav-item')];
+  window.addEventListener('scroll', () => {
+    let cur = 0;
+    DSV.chapters.forEach((ch, i) => {
+      const s = document.getElementById('ch-' + ch.id);
+      if (s && s.getBoundingClientRect().top < 140) cur = i;
+    });
+    items.forEach((it, i) => it.classList.toggle('active', i === cur));
+  }, { passive: true });
+  // 生成各可视化
+  window.__dsvErrors = [];
+  DSV.chapters.forEach((ch, ci) => {
+    ch.viz.forEach(cfg => {
+      try {
+        cfg.host = document.querySelector('#ch-' + ch.id + ' .viz-list');
+        const wrap = el('div', 'viz-wrap');
+        wrap.id = 'viz-' + ch.id + '-' + cfg.slug;
+        cfg.host.appendChild(wrap);
+        cfg.host = wrap;
+        cfg.build.call(wrap);
+      } catch (err) {
+        window.__dsvErrors.push(cfg.slug + ': ' + (err && err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : err));
+      }
+    });
+  });
+  // 截图模式：?shot=ch-xxx 只显示该章，?steps=n 每个动画预推进 n 步
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('shot')) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.querySelectorAll('section.chapter, .hero').forEach(s => {
+      if (s.id !== qs.get('shot')) s.style.display = 'none';
+    });
+    const sec = document.getElementById(qs.get('shot'));
+    if (sec) {
+      const n = parseInt(qs.get('steps') || '0');
+      if (n > 0) sec.querySelectorAll('.viz-card').forEach(card => {
+        const nb = [...card.querySelectorAll('button')].find(b => b.textContent.includes('下一步'));
+        if (nb) for (let k = 0; k < n; k++) nb.click();
+      });
+      window.scrollTo(0, parseInt(qs.get('y') || '0'));
+      // 单模块模式：?mod=slug 只显示该模块（页面变短，便于分段截图）
+      const mod = qs.get('mod');
+      if (mod) {
+        const chId = (qs.get('shot') || '').replace(/^ch-/, '');
+        const wrap = document.getElementById('viz-' + chId + '-' + mod);
+        if (wrap) {
+          sec.querySelectorAll('.viz-wrap').forEach(w => { if (w !== wrap) w.style.display = 'none'; });
+          window.scrollTo(0, 0);
+        }
+      }
+    }
+  }
+  // 无头自检：?probe=1 把构建状态写进标题
+  if (qs.get('probe')) {
+    // DOM 文字排版检查：横向溢出、超出画布容器的元素
+    const bad = [];
+    document.querySelectorAll('.viz-card, .viz-card *').forEach(e => {
+      if (e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0 && getComputedStyle(e).overflowX === 'visible') {
+        const t = (e.textContent || '').trim().slice(0, 24);
+        bad.push(e.className + ':' + e.scrollWidth + '>' + e.clientWidth + ':' + t);
+      }
+    });
+    const hOverflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
+    document.title = 'PROBE|' + (window.__dsvErrors || []).join(';;') + '|cards:' + document.querySelectorAll('.viz-card').length + '|canvas:' + document.querySelectorAll('canvas').length + '|hOverflow:' + hOverflow + '|domOverflows:' + bad.length + '::' + bad.slice(0, 5).join(' ## ');
+  }
+  // 语言切换：记忆并整页重建
+  const lbtn = document.getElementById('langToggle');
+  lbtn.textContent = DSV.lang === 'en' ? '中文' : 'EN';
+  lbtn.onclick = () => {
+    const next = DSV.lang === 'en' ? 'zh' : 'en';
+    try { localStorage.setItem('dsv-lang', next); } catch (e) { }
+    location.reload();
+  };
+  // 应用语言到静态 chrome（data-zh / data-en）
+  document.querySelectorAll('[data-zh]').forEach(e => {
+    e.innerHTML = DSV.lang === 'en' ? e.dataset.en : e.dataset.zh;
+  });
+  const tbtn = document.getElementById('themeToggle');
+  tbtn.title = DSV.t('切换 白天 / 黑夜 模式', 'Toggle light / dark mode');
+  tbtn.onclick = () => DSV.applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  DSV.applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+})();
+</script>
+</body>
+</html>
